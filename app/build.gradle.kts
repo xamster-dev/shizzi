@@ -46,6 +46,7 @@ val gomobileBind by tasks.registering(Exec::class) {
         "bind",
         "-target=android/arm64,android/arm",
         "-androidapi", "24",
+        "-ldflags=-extldflags=-Wl,-z,max-page-size=16384,-z,common-page-size=16384",
         "-o", outputAar.get().asFile.absolutePath,
         ".",
     )
